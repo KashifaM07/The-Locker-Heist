@@ -60,8 +60,8 @@ This script:
 ```powershell
 # From inside the TheLockerHeist folder:
 cd TheLockerHeist
-..\x64\Debug\heist.exe             # loads and verifies all data files (Commit 2, 3, 4, 5, & 6)
-..\x64\Debug\heist.exe --selftest  # executes ST-01, ST-02, ST-03, ST-04, ST-05, and ST-06 self-tests
+..\x64\Debug\heist.exe             # loads and verifies all data files (Commit 2, 3, 4, 5, 6, & 7)
+..\x64\Debug\heist.exe --selftest  # executes ST-01, ST-02, ST-03, ST-04, ST-05, ST-06, and ST-07 self-tests
 ```
 
 ---
@@ -129,6 +129,7 @@ The-Locker-Heist\
 | **ST-04** | Module 4 & 5 (TileRack parallel arrays, Scrabble jagged 2D array, Raw DMA, Deep Copy, Bounds, Exceptions) | 39 / 39 PASS |
 | **ST-05** | Module 4 & 5 (Cottage raw DMA array of pointers, Detective composed racks, Word 1 search & verification) | 34 / 34 PASS |
 | **ST-06** | Module 8 (DynamicArray<T> generic container, auto-doubling, deep copy, refactored TileRack/Scrabble/Cottage) | 29 / 29 PASS |
+| **ST-07** | Module 6 & 11 (ScoreBoard persistence & ASCII table, equality operators, TileRack::operator+ with selection sort & clue text, friend stream operators) | 36 / 36 PASS |
 
 ---
 
@@ -140,3 +141,4 @@ The-Locker-Heist\
 - Push 4: Added TileRack and Scrabble board classes with dynamic memory (Kashifa Mansoor)
 - Push 5: Implement Cottage locations and Detective clue collection (Khadija Mazhar)
 - Push 6: Added DynamicArray template and refactored Cottage, Scrabble and TileRack (Kashifa Mansoor)
+- Push 7: Added ScoreBoard class, operator overloading and friend functions (Khadija Mazhar)
