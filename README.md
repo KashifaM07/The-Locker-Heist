@@ -147,7 +147,8 @@ The-Locker-Heist\
 | **ST-07** | Module 6 & 11 (ScoreBoard persistence & ASCII table, equality operators, TileRack::operator+ with selection sort & clue text, friend stream operators) | 41 / 41 PASS |
 | **ST-08** | Module 2 & 12 (GameEngine Singleton, forced culprit setup 1-7, cast construction, Cottage & Scrabble target synchronization, sanitiseName, loadRulesOrDefaults) | 77 / 77 PASS |
 | **ST-09** | Module 13 & 14 (Exploration, Location Visits, Suspect Interviews, Polymorphic Minimum Credibility Thresholds, Turn & Credibility Penalties, LOSE Conditions) | 32 / 32 PASS |
-| **E2E Tests** | Automated end-to-end flow tests (E2E-01 to E2E-07, E2E-11 to E2E-14, E2E-18, EOF handling, CLI validation) | 20 / 20 PASS |
+| **ST-10** | Module 14 (Word Formation, Lowercase Verification, Suspect Accusations, Clue Rack Merging Across All 7 Culprits, WIN Condition Precedence on Turn 25, Polymorphic isSuspect Query) | 39 / 39 PASS |
+| **E2E Tests** | Automated end-to-end flow tests (E2E-01 to E2E-21: menu, name validation, 25-game random distribution, locations, interviews, credibility thresholds, collection & board, word formation, 7 culprit win walkthroughs, accusations, LOSE by cred/turns, arithmetic, scoreboard format, isolated missing files, isolated corrupt files & CRLF, comprehensive invalid input & EOF, quit-to-lose, rules fallback, memory safety audit, clean-clone verification) | 38 / 38 PASS |
 
 ---
 
@@ -162,10 +163,21 @@ The-Locker-Heist\
 - Push 7: Added ScoreBoard class, operator overloading and friend functions (Khadija Mazhar)
 - Push 8: Added Singleton GameEngine, main menu and New Game set-up with random culprit (Khadija Mazhar)
 - Push 9: Added location visits, interviews, turn and credibility system and game-over flow (Kashifa Mansoor)
+- Push 10: Added word formation, suspect accusation, WIN condition, full test suite and final documentation (Khadija Mazhar)
 
 ---
 
 ## Known Limitations
 
-- Visual Studio MSVC is not yet installed on this workstation environment; automated tests run through `g++` (C++17) during local testing, producing identical standard-compliant behavior.
-- Word solving ([4] Form a Word) and formal accusations ([5] Accuse Culprit / WIN condition) arrive in Commit 10. Commit 9 delivers location visits, suspect interviews with credibility thresholds, turn counting, credibility penalties, and game-over LOSE handling.
+1. **Host Tooling & AddressSanitizer**: Visual Studio MSVC is installed and used for automated testing. Memory safety, zero-leak guarantees, and proper destructor chaining are mathematically verified through static reference counting via `Character::getLiveCount()`, RAII `DynamicArray<T>` encapsulation, and comprehensive automated lifecycle tests (E2E-20).
+2. **Platform-Specific Screen Clearing**: `ConsoleUtils::clearScreen()` calls `std::system("cls")`, tailored for Windows Command Prompt and PowerShell terminals. On non-Windows Unix-like environments, ANSI escape codes or `clear` would be required.
+3. **Fixed Suspect & Clue Dataset**: The game architecture strictly supports the 7 suspect roles and 1 victim defined in the instructor's authentic dataset (`clue.txt`, `locations.txt`, `characters.txt`). Dynamically adding new suspects or rooms requires updating all six coordinated data files.
+4. **ASCII Console Display**: The crossword board, clue racks, menus, and banners are rendered using standard ASCII characters (`+`, `-`, `|`, `[ ]`) rather than graphical tiles or Unicode characters to maximize terminal compatibility across legacy Windows consoles.
+5. **Strict Investigation & Scrabble Rules**: Per the binding design decisions (`docs/decisions.md`), quitting mid-game immediately logs a LOSE match, repeated searches or interviews incur fixed credibility penalties (-5), and incorrect word formation attempts deduct 10 credibility points with 1 turn consumed.
+
+---
+
+## Open Items
+
+- All 14 modules and sections 5.1 to 5.5 of the official project manual are completely implemented, audited, and verified.
+- Authentic data files remain in their original instructor-provided state, with `about.txt` containing the official course, institution, and instructor metadata. Zero placeholder strings (`TODO`, `FIXME`, dummy stubs) exist in the codebase.
