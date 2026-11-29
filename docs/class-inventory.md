@@ -1,6 +1,6 @@
 # Class Inventory — The Locker Heist
 **Binding architecture contract. Names, visibilities, and relationships here govern every commit.**  
-Last updated: Commit 10 (Khadija Mazhar, 25F-0532).
+Last updated: Commit 11 (Kashifa Mansoor, 25F-0623).
 
 ---
 

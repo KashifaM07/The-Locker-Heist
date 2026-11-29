@@ -1,6 +1,6 @@
 // ============================================================
 // main.cpp  --  THE LOCKER HEIST
-// Driver and self-test harness for Commit 10.
+// Driver and self-test harness for Commit 11.
 //
 // Operating modes:
 //   heist.exe               -- Full interactive game loop via GameEngine singleton
@@ -1946,7 +1946,8 @@ static int runGameEngineSelfTest()
 }
 
 // ------------------------------------------------------------
-// runExplorationSelfTest()  --  ST-09 (Commit 9)
+// runExplorationSelfTest()  --  ST-09 (Commit 9 & Commit 11)
+// Contributor: Kashifa Mansoor (25F-0623)
 // ------------------------------------------------------------
 static int runExplorationSelfTest()
 {

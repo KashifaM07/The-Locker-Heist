@@ -42,6 +42,7 @@ Kashifa was the primary contributor for:
 - **Commit 4 (`491e40a`)**: `TileRack` and `Scrabble` board models with manual raw dynamic memory allocation (`new[]`/`delete[]`).
 - **Commit 6 (`cd1c807`)**: `DynamicArray<T>` generic class template, auto-doubling heap buffer, and refactoring `TileRack`, `Scrabble`, and `Cottage`.
 - **Commit 9 (`ccd10d4`)**: Active exploration game loop, location visits, suspect interviews, polymorphic credibility restrictions, and turn/credibility arithmetic.
+- **Commit 11 (Current)**: Hardened error handling, fatal exception propagation to `main()`, ASLR entropy seeding, and full test suite verification.
 
 ### Key Functions for Kashifa to Personalize:
 

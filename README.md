@@ -164,6 +164,7 @@ The-Locker-Heist\
 - Push 8: Added Singleton GameEngine, main menu and New Game set-up with random culprit (Khadija Mazhar)
 - Push 9: Added location visits, interviews, turn and credibility system and game-over flow (Kashifa Mansoor)
 - Push 10: Added word formation, suspect accusation, WIN condition, full test suite and final documentation (Khadija Mazhar)
+- Push 11: Hardened input handling, fatal error propagation, memory safety verification and viva review sync (Kashifa Mansoor)
 
 ---
 
